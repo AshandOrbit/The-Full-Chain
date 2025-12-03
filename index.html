@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Element United — Trust Infrastructure from Source to Sovereign</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #B8860B;
+            --gold-light: #D4AF37;
+            --gold-dark: #8B6914;
+            --gold-glow: rgba(212, 175, 55, 0.3);
+            --champagne: #F7E7CE;
+            --cream: #FDF5E6;
+            --burgundy: #722F37;
+            --burgundy-dark: #4A1C23;
+            --noir: #0A0A0A;
+            --velvet: #121212;
+            --smoke: #1E1E1E;
+            --slate: #2A2A2A;
+            --text-muted: #9A8F80;
+            --emerald: #2E5A4C;
+            --emerald-light: #4A7C6B;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background: var(--noir); 
+            color: var(--cream); 
+            line-height: 1.7;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Header */
+        .header {
+            background: transparent;
+            padding: 1.5rem 2rem;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+            border-radius: 8px;
+            box-shadow: 0 0 30px var(--gold-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--noir);
+            font-size: 0.8rem;
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--cream);
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+        }
+
+        .logo-sub {
+            font-size: 0.6rem;
+            color: var(--gold-light);
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 30%, var(--emerald) 70%, var(--noir) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212,175,55,0.15) 0%, transparent 50%);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 300px;
+            background: linear-gradient(to top, var(--noir) 0%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.4em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--champagne);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .hero-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--gold-light);
+            margin-bottom: 3rem;
+        }
+
+        /* Chain Visual */
+        .chain-section {
+            padding: 6rem 2rem;
+            background: var(--noir);
+            position: relative;
+        }
+
+        .chain-visual {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .chain-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .chain-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+        }
+
+        .chain-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+
+        .chain-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* The Chain */
+        .chain-flow {
+            display: flex;
+            align-items: stretch;
+            justify-content: center;
+            gap: 0;
+            margin: 4rem 0;
+            position: relative;
+        }
+
+        .chain-node {
+            flex: 1;
+            max-width: 180px;
+            text-align: center;
+            position: relative;
+        }
+
+        .chain-node::after {
+            content: '→';
+            position: absolute;
+            right: -15px;
+            top: 40px;
+            color: var(--gold-dark);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .chain-node:last-child::after {
+            display: none;
+        }
+
+        .node-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .node-icon.stria {
+            background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-light) 100%);
+            border: 2px solid var(--emerald-light);
+            box-shadow: 0 0 30px rgba(46, 90, 76, 0.5);
+        }
+
+        .node-icon.nextheir {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+            border: 2px solid var(--gold-light);
+            box-shadow: 0 0 30px var(--gold-glow);
+        }
+
+        .node-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.25rem;
+        }
+
+        .node-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--champagne);
+            margin-bottom: 0.5rem;
+        }
+
+        .node-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Divider */
+        .chain-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 3rem 0;
+            gap: 2rem;
+        }
+
+        .chain-divider-line {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+        }
+
+        .chain-divider-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--gold-light);
+            font-style: italic;
+            white-space: nowrap;
+        }
+
+        /* Two Halves */
+        .halves-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%);
+        }
+
+        .halves-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .halves-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .halves-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .half-card {
+            border-radius: 16px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .half-card.stria {
+            background: linear-gradient(135deg, var(--velvet) 0%, var(--emerald) 100%);
+            border: 1px solid var(--emerald-light);
+        }
+
+        .half-card.nextheir {
+            background: linear-gradient(135deg, var(--velvet) 0%, var(--burgundy-dark) 100%);
+            border: 1px solid var(--gold-dark);
+        }
+
+        .half-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at top right, rgba(255,255,255,0.05) 0%, transparent 60%);
+        }
+
+        .half-content {
+            position: relative;
+        }
+
+        .half-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+        }
+
+        .half-tagline {
+            font-size: 0.8rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+        }
+
+        .half-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--champagne);
+            margin-bottom: 1.5rem;
+        }
+
+        .half-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .half-list li {
+            padding: 0.6rem 0;
+            color: var(--cream);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .half-list li::before {
+            content: '◆';
+            color: var(--gold-light);
+            font-size: 0.5rem;
+        }
+
+        .half-serves {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .half-serves-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+        }
+
+        .half-serves-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .serves-tag {
+            background: rgba(255,255,255,0.1);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--champagne);
+        }
+
+        /* The Connection */
+        .connection-section {
+            padding: 6rem 2rem;
+            background: var(--noir);
+            text-align: center;
+        }
+
+        .connection-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .connection-icon {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+        }
+
+        .connection-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .connection-text {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.9;
+            margin-bottom: 2rem;
+        }
+
+        .connection-highlight {
+            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
+            border: 1px solid var(--gold-dark);
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .connection-highlight-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--champagne);
+            line-height: 1.6;
+        }
+
+        /* Use Cases */
+        .usecases-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 50%, var(--burgundy-dark) 100%);
+        }
+
+        .usecases-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .usecases-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .usecases-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .usecase-card {
+            background: linear-gradient(135deg, var(--velvet) 0%, var(--smoke) 100%);
+            border: 1px solid var(--gold-dark);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .usecase-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3), 0 0 30px var(--gold-glow);
+            transform: translateY(-4px);
+        }
+
+        .usecase-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .usecase-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--champagne);
+            margin-bottom: 0.75rem;
+        }
+
+        .usecase-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .usecase-layers {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .layer-tag {
+            font-size: 0.65rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .layer-tag.stria {
+            background: var(--emerald);
+            color: var(--cream);
+        }
+
+        .layer-tag.nextheir {
+            background: var(--gold-dark);
+            color: var(--noir);
+        }
+
+        /* Purpose Section */
+        .purpose-section {
+            padding: 8rem 2rem;
+            background: var(--noir);
+            text-align: center;
+            position: relative;
+        }
+
+        .purpose-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 60%);
+        }
+
+        .purpose-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .purpose-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+        }
+
+        .purpose-statement {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.3;
+            margin-bottom: 2rem;
+        }
+
+        .purpose-statement em {
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .purpose-sub {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Competitive Moat */
+        .moat-section {
+            padding: 6rem 2rem;
+            background: var(--velvet);
+        }
+
+        .moat-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .moat-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .moat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .moat-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .moat-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .moat-content h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--champagne);
+            margin-bottom: 0.5rem;
+        }
+
+        .moat-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--noir);
+            border-top: 1px solid var(--gold-dark);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--gold-light);
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .footer-tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-products {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-product {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .footer-product:hover {
+            color: var(--gold-light);
+        }
+
+        .footer-bottom {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .halves-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .usecases-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .chain-flow {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .chain-node {
+                flex: 0 0 45%;
+            }
+
+            .chain-node::after {
+                display: none;
+            }
+
+            .moat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .chain-node {
+                flex: 0 0 100%;
+            }
+
+            .footer-products {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">EU</div>
+                <div>
+                    <div class="logo-text">Element United</div>
+                    <div class="logo-sub">Trust Infrastructure</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Introducing Element United</p>
+            <h1 class="hero-title">Trust Infrastructure<br><em>From Source to Sovereign</em></h1>
+            <p class="hero-subtitle">
+                The world has no unified system to verify where something came from, who owned it, and where it's going. We're building it.
+            </p>
+            <p class="hero-tagline">From the ground it came from — to the generations it goes to.</p>
+        </div>
+    </section>
+
+    <!-- Chain Visual -->
+    <section class="chain-section">
+        <div class="chain-visual">
+            <div class="chain-header">
+                <p class="chain-label">The Full Chain</p>
+                <h2 class="chain-title">Complete Provenance. One System.</h2>
+                <p class="chain-subtitle">No one else connects the entire journey — from extraction to inheritance.</p>
+            </div>
+
+            <div class="chain-flow">
+                <div class="chain-node">
+                    <div class="node-icon stria">⛏️</div>
+                    <p class="node-label">Origin</p>
+                    <h4 class="node-title">The Mine</h4>
+                    <p class="node-desc">Where was it extracted? By whom?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon stria">✅</div>
+                    <p class="node-label">Verification</p>
+                    <h4 class="node-title">ESG Certified</h4>
+                    <p class="node-desc">Conflict-free? Ethical labor? Environmental compliance?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon stria">💎</div>
+                    <p class="node-label">Processing</p>
+                    <h4 class="node-title">Cut & Set</h4>
+                    <p class="node-desc">Who cut it? Who set it? Where?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon stria">🏪</div>
+                    <p class="node-label">Sale</p>
+                    <h4 class="node-title">The Market</h4>
+                    <p class="node-desc">Who sold it? When? For what?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon nextheir">💍</div>
+                    <p class="node-label">Ownership</p>
+                    <h4 class="node-title">First Owner</h4>
+                    <p class="node-desc">Who bought it? Why did it matter?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon nextheir">💭</div>
+                    <p class="node-label">Story</p>
+                    <h4 class="node-title">The Memory</h4>
+                    <p class="node-desc">What moments did it witness?</p>
+                </div>
+                <div class="chain-node">
+                    <div class="node-icon nextheir">👨‍👩‍👧‍👦</div>
+                    <p class="node-label">Legacy</p>
+                    <h4 class="node-title">Next Generation</h4>
+                    <p class="node-desc">Who inherits it? With what message?</p>
+                </div>
+            </div>
+
+            <div class="chain-divider">
+                <div class="chain-divider-line"></div>
+                <span class="chain-divider-text">STRIA verifies the supply chain. NextHeir preserves the story.</span>
+                <div class="chain-divider-line"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two Halves -->
+    <section class="halves-section">
+        <div class="halves-container">
+            <div class="halves-header">
+                <p class="chain-label">Two Products. One Chain.</p>
+                <h2 class="chain-title">The Full Stack</h2>
+            </div>
+
+            <div class="halves-grid">
+                <div class="half-card stria">
+                    <div class="half-content">
+                        <h3 class="half-logo">STRIA</h3>
+                        <p class="half-tagline">Mine to Market</p>
+                        <p class="half-question">"Where did this come from?"</p>
+                        <ul class="half-list">
+                            <li>Origin verification (geofenced, IoT-enabled)</li>
+                            <li>ESG compliance (CSRD, SFDR, EU Taxonomy)</li>
+                            <li>Zero-knowledge proofs for sensitive data</li>
+                            <li>Real-time supply chain tracking</li>
+                            <li>Indigenous consent on-chain</li>
+                            <li>White-label for banks, insurers, brands</li>
+                        </ul>
+                        <div class="half-serves">
+                            <p class="half-serves-label">Serves</p>
+                            <div class="half-serves-list">
+                                <span class="serves-tag">Mining Companies</span>
+                                <span class="serves-tag">Luxury Brands</span>
+                                <span class="serves-tag">Banks (EBA)</span>
+                                <span class="serves-tag">Insurers</span>
+                                <span class="serves-tag">Regulators</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="half-card nextheir">
+                    <div class="half-content">
+                        <h3 class="half-logo">NextHeir</h3>
+                        <p class="half-tagline">Market to Memory</p>
+                        <p class="half-question">"What does this mean?"</p>
+                        <ul class="half-list">
+                            <li>Heirloom documentation & provenance</li>
+                            <li>Story capture (text, video, audio)</li>
+                            <li>Family vault with access controls</li>
+                            <li>Blockchain-verified ownership</li>
+                            <li>Legacy letters (timed release)</li>
+                            <li>Voice of Memory (AI voice preservation)</li>
+                        </ul>
+                        <div class="half-serves">
+                            <p class="half-serves-label">Serves</p>
+                            <div class="half-serves-list">
+                                <span class="serves-tag">Families</span>
+                                <span class="serves-tag">Collectors</span>
+                                <span class="serves-tag">Museums</span>
+                                <span class="serves-tag">Funeral Homes</span>
+                                <span class="serves-tag">Weddings</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Connection -->
+    <section class="connection-section">
+        <div class="connection-container">
+            <div class="connection-icon">🔗</div>
+            <h2 class="connection-title">Why It Matters Together</h2>
+            <p class="connection-text">
+                When someone registers a diamond on NextHeir, they don't just see who owned it. They see where it was mined, whether it was ethical, who cut it, who sold it — and then the human story: who wore it, what it witnessed, who will inherit it.
+            </p>
+            <div class="connection-highlight">
+                <p class="connection-highlight-text">
+                    "This ring was mined in Botswana in 2019, verified conflict-free, cut in Antwerp, sold by Tiffany & Co. in 2020. It belonged to your grandmother for four years. She wore it to your parents' wedding. She wanted you to have it when you got engaged. Here is a video of her explaining why."
+                </p>
+            </div>
+            <p class="connection-text">
+                <strong>No one else can do this.</strong> Not Tiffany. Not De Beers. Not TheRealReal. Because they only see half the chain.
+            </p>
+        </div>
+    </section>
+
+    <!-- Use Cases -->
+    <section class="usecases-section">
+        <div class="usecases-container">
+            <div class="usecases-header">
+                <p class="chain-label">Applications</p>
+                <h2 class="chain-title">Where the Stack Applies</h2>
+            </div>
+
+            <div class="usecases-grid">
+                <div class="usecase-card">
+                    <div class="usecase-icon">💎</div>
+                    <h3 class="usecase-title">Luxury Jewelry</h3>
+                    <p class="usecase-text">Full provenance from mine to heirloom. Brands can offer STRIA certification at sale + NextHeir vault at inheritance.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag stria">STRIA</span>
+                        <span class="layer-tag nextheir">NextHeir</span>
+                    </div>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-icon">🏛️</div>
+                    <h3 class="usecase-title">Museums & Archives</h3>
+                    <p class="usecase-text">Artifact provenance verification. Digitize collections with verified chain of custody and story capture.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag stria">STRIA</span>
+                        <span class="layer-tag nextheir">NextHeir</span>
+                    </div>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-icon">🏦</div>
+                    <h3 class="usecase-title">Banking & Compliance</h3>
+                    <p class="usecase-text">EBA/CSRD/SFDR reporting. ESG supply chain verification for lending and investment decisions.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag stria">STRIA</span>
+                    </div>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-icon">🛡️</div>
+                    <h3 class="usecase-title">Insurance</h3>
+                    <p class="usecase-text">Verified provenance reduces fraud. Underwriters get trusted asset data. Claims get clear documentation.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag stria">STRIA</span>
+                        <span class="layer-tag nextheir">NextHeir</span>
+                    </div>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-icon">⛪</div>
+                    <h3 class="usecase-title">Religious & Institutional Heritage</h3>
+                    <p class="usecase-text">Churches, monasteries, noble houses. Centuries of lineage. Archives that need verification and preservation.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag stria">STRIA</span>
+                        <span class="layer-tag nextheir">NextHeir</span>
+                    </div>
+                </div>
+                <div class="usecase-card">
+                    <div class="usecase-icon">👨‍👩‍👧‍👦</div>
+                    <h3 class="usecase-title">Families & Estates</h3>
+                    <p class="usecase-text">Document heirlooms. Capture stories. Verify provenance. Pass down meaning, not just objects.</p>
+                    <div class="usecase-layers">
+                        <span class="layer-tag nextheir">NextHeir</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Purpose -->
+    <section class="purpose-section">
+        <div class="purpose-container">
+            <p class="purpose-label">Our Purpose</p>
+            <h2 class="purpose-statement">
+                We verify <em>value</em> —<br>from the ground it came from<br>to the generations it goes to.
+            </h2>
+            <p class="purpose-sub">
+                Element United builds trust infrastructure. STRIA verifies the supply chain. NextHeir preserves the story. Together, they create the first complete provenance system — from source to sovereign.
+            </p>
+        </div>
+    </section>
+
+    <!-- Competitive Moat -->
+    <section class="moat-section">
+        <div class="moat-container">
+            <div class="moat-header">
+                <p class="chain-label">Why Us</p>
+                <h2 class="chain-title">The Moat</h2>
+            </div>
+
+            <div class="moat-grid">
+                <div class="moat-item">
+                    <div class="moat-icon">🔗</div>
+                    <div class="moat-content">
+                        <h4>Full-Chain Integration</h4>
+                        <p>No one else connects supply chain verification to generational legacy. We own both halves.</p>
+                    </div>
+                </div>
+                <div class="moat-item">
+                    <div class="moat-icon">🔐</div>
+                    <div class="moat-content">
+                        <h4>Zero-Knowledge Proofs</h4>
+                        <p>Verify compliance without exposing sensitive data. Banks and brands can trust without seeing everything.</p>
+                    </div>
+                </div>
+                <div class="moat-item">
+                    <div class="moat-icon">🌍</div>
+                    <div class="moat-content">
+                        <h4>Indigenous Consent On-Chain</h4>
+                        <p>Not just PR. Actual community verification built into the protocol. Ethical by design.</p>
+                    </div>
+                </div>
+                <div class="moat-item">
+                    <div class="moat-icon">📜</div>
+                    <div class="moat-content">
+                        <h4>Regulatory Ready</h4>
+                        <p>Built for EBA, CSRD, SFDR, EU Taxonomy. Compliance infrastructure, not just consumer apps.</p>
+                    </div>
+                </div>
+                <div class="moat-item">
+                    <div class="moat-icon">💼</div>
+                    <div class="moat-content">
+                        <h4>White-Label Platform</h4>
+                        <p>Banks, insurers, luxury brands can deploy STRIA under their own name. Revenue at scale.</p>
+                    </div>
+                </div>
+                <div class="moat-item">
+                    <div class="moat-icon">❤️</div>
+                    <div class="moat-content">
+                        <h4>Consumer Demand Flywheel</h4>
+                        <p>NextHeir creates demand. "Is my ring ethical?" STRIA answers. The system feeds itself.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">Element United</div>
+            <p class="footer-tagline">Trust infrastructure from source to sovereign.</p>
+            <div class="footer-products">
+                <a href="#" class="footer-product">STRIA Registry</a>
+                <a href="#" class="footer-product">NextHeir</a>
+                <a href="#" class="footer-product">TwoFifty</a>
+                <a href="#" class="footer-product">Alchemy</a>
+            </div>
+            <p class="footer-bottom">© 2025 Element United. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
